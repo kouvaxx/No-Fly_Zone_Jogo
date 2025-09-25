@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://fast_enemy_scene_uid"]
+
+[ext_resource type="PackedScene" path="res://enemy.tscn" id="1_base_enemy"]
+[ext_resource type="Script" path="res://enemy_fast.gd" id="2_fast_enemy_script"]
+
+[node name="EnemyFast" instance=ExtResource("1_base_enemy")]
+script = ExtResource("2_fast_enemy_script")
+
+
+
+[node name="Sprite2D" parent="EnemyFast" index="0"]
+modulate = Color(1, 0, 0, 1) # Cor vermelha para diferenciar
+
+

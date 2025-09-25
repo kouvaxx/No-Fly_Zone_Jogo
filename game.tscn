@@ -1,10 +1,15 @@
-[gd_scene load_steps=3 format=3 uid="uid://g6h5j4k3l2m1n0o9p8q7r6s5t4u3v2w1"]
+[gd_scene load_steps=5 format=3 uid="uid://g6h5j4k3l2m1n0o9p8q7r6s5t4u3v2w1"]
 
 [ext_resource type="PackedScene" path="res://player.tscn" id="1_abcd"]
 [ext_resource type="Script" path="res://game.gd" id="2_efgh"]
+[ext_resource type="PackedScene" path="res://enemy_fast.tscn" id="3_fast_enemy"]
+[ext_resource type="PackedScene" path="res://enemy_tank.tscn" id="4_tank_enemy"]
 
 [node name="Game" type="Node2D"]
 script = ExtResource("2_efgh")
+enemy_scene = ExtResource("res://enemy.tscn")
+enemy_fast_scene = ExtResource("3_fast_enemy")
+enemy_tank_scene = ExtResource("4_tank_enemy")
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="Game"]
 

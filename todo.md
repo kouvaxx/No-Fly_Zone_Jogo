@@ -8,5 +8,8 @@
 - [x] Gerar res://game.tscn
 - [x] Gerar res://game.gd
 - [x] Fornecer instruções de montagem do projeto
-- [ ] Entregar todos os arquivos e instruções ao usuário
+- [x] Implementar diferentes tipos de inimigos.
+- [x] Implementar sistema de pontuação.
+- [x] Atualizar instruções de montagem do projeto.
+- [ ] Entregar arquivos e instruções atualizadas ao usuário.
 
