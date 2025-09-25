@@ -1,0 +1,13 @@
+Configuração do Mapa de Entradas (Input Map):
+
+Abra as Configurações do Projeto (Project Settings) no Godot.
+Vá para a aba 'Input Map'.
+Crie as seguintes ações e associe as teclas:
+
+    fire_gun: Tecla Espaço
+    fire_missile: Tecla Ctrl Esquerdo
+    afterburner: Tecla Shift Esquerdo
+    change_view: Tecla Enter
+
+As setas direcionais (ui_up, ui_down, ui_left, ui_right) já são padrão e serão usadas para o movimento.
+

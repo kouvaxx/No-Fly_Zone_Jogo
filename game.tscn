@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://g6h5j4k3l2m1n0o9p8q7r6s5t4u3v2w1"]
+
+[ext_resource type="PackedScene" path="res://player.tscn" id="1_abcd"]
+[ext_resource type="Script" path="res://game.gd" id="2_efgh"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("2_efgh")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="Game"]
+
+[node name="SkyLayer" type="ParallaxLayer" parent="Game/ParallaxBackground"]
+motion_mirroring = Vector2(1152, 648) # Adjust based on your screen size
+
+[node name="CloudLayer" type="ParallaxLayer" parent="Game/ParallaxBackground"]
+motion_mirroring = Vector2(1152, 648) # Adjust based on your screen size
+
+[node name="Player" parent="Game" instance=ExtResource("1_abcd")]
+position = Vector2(200, 300)
+
+

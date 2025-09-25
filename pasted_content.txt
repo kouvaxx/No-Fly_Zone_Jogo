@@ -1,0 +1,226 @@
+Com certeza. Com base em todo o nosso planejamento, preparei um prompt completo e detalhado. O objetivo é fornecer à IA (Kimi AI, no modo que você especificou) um "documento de design de jogo" tão claro que ela possa gerar a base jogável completa do seu projeto no Godot.
+
+Copie e cole o texto abaixo diretamente na IA.
+
+PROMPT COMPLETO PARA IA (KIMI AI)
+
+Tarefa: Gerar um projeto Godot 4.x completo e funcional para um protótipo de jogo (MVP), com base nas especificações detalhadas abaixo. O resultado deve incluir a estrutura das cenas (.tscn), o código completo para cada script (.gd), a configuração do Mapa de Entradas e as instruções de montagem.
+
+Título do Projeto: No-Fly-Zone MVP
+
+Motor: Godot Engine 4.x (Padrão, com GDScript)
+
+Conceito do Jogo: Um jogo de combate aéreo arcade para um jogador com uma visão fixa em 2.5D a partir do cockpit. O objetivo do MVP é entregar a sensação de "dominar a máquina" com controles simples e uma missão curta e direta.
+
+1. Configuração do Projeto
+
+Mapa de Entradas (Input Map):
+Configure o Input Map com as seguintes ações:
+
+    fire_gun: Tecla Espaço
+
+    fire_missile: Tecla Ctrl Esquerdo
+
+    afterburner: Tecla Shift Esquerdo
+
+    change_view: Tecla Enter
+
+    As setas direcionais (ui_up, ui_down, ui_left, ui_right) serão usadas para o movimento.
+
+2. Estrutura de Cenas e Scripts
+
+Gere o código e a estrutura para os seguintes arquivos:
+
+Arquivo 1: res://main_menu.tscn
+
+Cena da tela inicial.
+
+    Estrutura de Nós:
+
+        Control (Nó Raiz)
+
+            VBoxContainer
+
+                Label (Propriedade text: "NO-FLY-ZONE")
+
+                StartButton (Nó Button, Propriedade text: "Start Mission")
+
+                SettingsButton (Nó Button, Propriedade text: "Settings")
+
+                ExitButton (Nó Button, Propriedade text: "Exit")
+
+    Script Anexado: res://main_menu.gd no nó raiz Control.
+
+Arquivo 2: res://main_menu.gd
+
+Script para a tela inicial.
+
+    Lógica:
+
+        Deve ter uma função conectada ao sinal pressed do StartButton que muda a cena para res://game.tscn.
+
+        Deve ter uma função conectada ao sinal pressed do ExitButton que fecha o jogo (get_tree().quit()).
+
+        A função do SettingsButton pode apenas imprimir uma mensagem no console por enquanto.
+
+Arquivo 3: res://player.tscn
+
+Cena do jogador, que representa o cockpit e a UI.
+
+    Estrutura de Nós:
+
+        Node2D (Nó Raiz, nome: Player)
+
+            CanvasLayer (para garantir que a UI fique sempre na frente)
+
+                Control (nome: CockpitUI)
+
+                    TextureRect (nome: CockpitBackground) - Imagem de fundo do cockpit.
+
+                    TextureRect (nome: SpeedometerNeedle) - Imagem do ponteiro do velocímetro.
+
+                    TextureRect (nome: AltimeterNeedle) - Imagem do ponteiro do altímetro.
+
+                    TextureProgress (nome: FuelBar) - Barra de combustível.
+
+                    Label (nome: MissileLabel) - Texto para mísseis restantes.
+
+                    Label (nome: BulletLabel) - Texto para balas restantes.
+
+                    Control (nome: Radar) - Área onde o radar será desenhado.
+
+    Script Anexado: res://player.gd no nó raiz Player.
+
+Arquivo 4: res://player.gd
+
+Script principal do jogador.
+
+    Variáveis Exportáveis: turn_speed, max_fuel, fuel_consumption_rate, afterburner_fuel_multiplier, max_health.
+
+    Sinais: Deve emitir um sinal player_died.
+
+    Lógica _process(delta):
+
+        Chamar uma função handle_input(delta).
+
+        Chamar uma função update_fuel(delta).
+
+        Chamar uma função update_ui().
+
+    Função handle_input(delta):
+
+        Ler o input das setas com Input.get_vector(). Este vetor não moverá o jogador, mas sim controlará uma variável que será usada para mover o fundo (ParallaxBackground).
+
+        Verificar a ação fire_gun para atirar.
+
+        Verificar a ação fire_missile para lançar mísseis.
+
+        Verificar a ação afterburner para aumentar a velocidade e o consumo de combustível.
+
+    Função update_ui():
+
+        Atualizar o valor de FuelBar.
+
+        Atualizar o text dos Labels de munição.
+
+        Rotacionar os ponteiros (SpeedometerNeedle, AltimeterNeedle) com base em variáveis de velocidade e altitude simuladas.
+
+    Função take_damage(amount):
+
+        Reduz a vida. Se a vida chegar a zero, emite o sinal player_died.
+
+Arquivo 5: res://enemy.tscn
+
+Cena do inimigo.
+
+    Estrutura de Nós:
+
+        Area2D (Nó Raiz, nome: Enemy)
+
+            Sprite2D (para o visual do inimigo).
+
+            CollisionShape2D (para detectar acertos).
+
+    Script Anexado: res://enemy.gd no nó raiz Enemy.
+
+Arquivo 6: res://enemy.gd
+
+Script do inimigo.
+
+    Sinais: Deve emitir um sinal destroyed.
+
+    Variáveis Exportáveis: speed, health.
+
+    Lógica _process(delta):
+
+        Mover o inimigo da direita para a esquerda na tela.
+
+        Se sair completamente da tela pela esquerda, se autodestruir (queue_free()).
+
+    Função take_damage(amount):
+
+        Reduz a vida. Se a vida chegar a zero, emite o sinal destroyed e depois chama queue_free().
+
+Arquivo 7: res://game.tscn
+
+Cena principal da missão.
+
+    Estrutura de Nós:
+
+        Node2D (Nó Raiz, nome: Game)
+
+            ParallaxBackground
+
+                ParallaxLayer (nome: SkyLayer)
+
+                ParallaxLayer (nome: CloudLayer)
+
+            Player (Instância da cena res://player.tscn)
+
+    Script Anexado: res://game.gd no nó raiz Game.
+
+Arquivo 8: res://game.gd
+
+Script do gerenciador da missão.
+
+    Variáveis Exportáveis: enemy_scene: PackedScene.
+
+    Lógica _ready():
+
+        Chamar a função start_mission().
+
+    Função start_mission():
+
+        Inicia um loop para criar 2 instâncias de enemy_scene.
+
+        Adiciona cada inimigo como filho da cena Game.
+
+        Define a posição inicial de cada inimigo (fora da tela, à direita).
+
+        Importante: Conecta o sinal destroyed de cada instância de inimigo a uma função _on_enemy_destroyed().
+
+        Conecta o sinal player_died da instância do jogador a uma função _on_player_died().
+
+    Função _on_enemy_destroyed():
+
+        Incrementa um contador de inimigos abatidos.
+
+        Se o contador atingir 2, chama a função mission_accomplished().
+
+    Função mission_accomplished():
+
+        Muda a cena de volta para res://main_menu.tscn.
+
+    Função _on_player_died():
+
+        Recarrega a cena atual (get_tree().reload_current_scene()).
+
+Instruções Finais para a IA
+
+    Gere o código completo para cada um dos 4 arquivos GDScript (main_menu.gd, player.gd, enemy.gd, game.gd).
+
+    Para os arquivos de cena (.tscn), descreva a estrutura de nós e as principais propriedades a serem ajustadas.
+
+    Use assets placeholder (ex: icon.svg do Godot para sprites) onde for necessário.
+
+    No final, forneça um resumo de "Como Montar o Projeto" explicando os passos cruciais, como conectar os sinais dos botões e dos inimigos, e como arrastar as cenas e nós para os campos exportados no Inspetor.

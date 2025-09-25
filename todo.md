@@ -1,0 +1,12 @@
+- [x] Gerar configuração do Mapa de Entradas
+- [x] Gerar res://main_menu.tscn
+- [x] Gerar res://main_menu.gd
+- [x] Gerar res://player.tscn
+- [x] Gerar res://player.gd
+- [x] Gerar res://enemy.tscn
+- [x] Gerar res://enemy.gd
+- [x] Gerar res://game.tscn
+- [x] Gerar res://game.gd
+- [x] Fornecer instruções de montagem do projeto
+- [ ] Entregar todos os arquivos e instruções ao usuário
+

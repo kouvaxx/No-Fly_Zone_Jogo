@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://x9y8z7w6v5u4t3s2r1q0p9o8n7m6l5k4"]
+
+[ext_resource type="Script" path="res://enemy.gd" id="1_abcd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h1j2k"]
+size = Vector2(64, 64)
+
+[node name="Enemy" type="Area2D"]
+script = ExtResource("1_abcd")
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemy"]
+texture = preload("res://icon.svg") # Placeholder
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy"]
+shape = SubResource("RectangleShape2D_h1j2k")
+
+
